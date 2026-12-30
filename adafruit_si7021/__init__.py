@@ -206,7 +206,7 @@ class SI7021:
     @property
     def heater_enable(self) -> bool:
         """Whether or not the heater is enabled"""
-        return self.heater_enable
+        return self._heater_enable
 
     @heater_enable.setter
     def heater_enable(self, setting: bool) -> None:
