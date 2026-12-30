@@ -191,16 +191,20 @@ class SI7021:
     def relative_humidity(self) -> float:
         """The measured relative humidity in percent."""
         self.start_measurement(HUMIDITY)
-        value = self._data()
-        self._measurement = 0
+        try:
+            value = self._data()
+        finally:
+            self._measurement = 0
         return min(100.0, value * 125.0 / 65536.0 - 6.0)
 
     @property
     def temperature(self) -> float:
         """The measured temperature in degrees Celsius."""
         self.start_measurement(TEMPERATURE)
-        value = self._data()
-        self._measurement = 0
+        try:
+            value = self._data()
+        finally:
+            self._measurement = 0
         return value * 175.72 / 65536.0 - 46.85
 
     @property
